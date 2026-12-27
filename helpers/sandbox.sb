@@ -1,0 +1,42 @@
+; What a helper may do while it reads a document (sandbox-exec, see lockIn() in src/process.ts).
+; PDF, image and Word parsers read files from strangers. If one of them is tricked, it can neither
+; reach the network nor change files, start programs or read your other documents.
+(version 1)
+(allow default)
+
+(deny network*)
+(deny appleevent-send)
+(deny lsopen)
+(deny signal (target others))
+
+; Only these system services. Others could be asked to act for the helper, for example to send a file (nsurlsessiond) or to read the clipboard.
+; A missing one can fail silently: without the decoder every HEIC photo has "no text". scripts/lock-in.ts finds out what a version of macOS needs.
+(deny mach-lookup)
+(allow mach-lookup
+  (global-name "com.apple.cfprefsd.agent") (global-name "com.apple.cfprefsd.daemon")
+  (global-name "com.apple.modelmanager")               ; the model
+  (global-name "com.apple.appleneuralengine")          ; text recognition
+  (xpc-service-name "com.apple.MTLCompilerService")    ; the same without a Neural Engine
+  (global-name "com.apple.coremedia.videodecoder"))    ; HEIC pictures
+(deny user-preference-write)
+
+(deny process-fork)
+(deny process-exec*)
+(allow process-exec* (literal (param "BIN")))
+
+; CACHE: macOS prepares the text recognition once per Mac and keeps the result there (about half a minute).
+(deny file-write*)
+(allow file-write*
+  (subpath (param "CACHE"))
+  (literal "/dev/null") (literal "/dev/dtracehelper"))
+(deny file-link file-clone)
+
+; The terminal of the person who started cloudtidy: a program that may use it can type a command into it, which the shell runs afterwards.
+(deny file-ioctl)
+(deny file-read-data file-write* (regex #"^/dev/(tty|pty|ptmx|console)"))
+
+(deny file-read-data
+  (subpath (param "HOME")) (subpath "/Users") (subpath "/Volumes")
+  (subpath "/private/tmp") (subpath "/private/var/folders"))
+(allow file-read-data
+  (literal (param "BIN")) (literal (param "DIR")) (literal (param "FILE")) (subpath (param "CACHE")))

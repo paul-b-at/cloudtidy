@@ -1,0 +1,9 @@
+Sheet 4
+
+Problem 1. Show that the sum of two even functions is even.
+Let f(-x) = f(x) and g(-x) = g(x). Then (f+g)(-x) = f(-x) + g(-x) = (f+g)(x).
+
+Problem 2. Compute the eigenvalues of A = [[2, 1], [1, 2]].
+det(A - tI) = (2-t)^2 - 1 = 0, so t = 1 or t = 3.
+
+Problem 3. Prove by induction that 1 + 2 + ... + n = n(n+1)/2.

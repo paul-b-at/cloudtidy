@@ -1,0 +1,4 @@
+Unfallbericht (fiktives Beispiel, keine echten Daten)
+Unfalldatum: 03.09.2026, Ort: Hauptplatz 1, 0000 Musterstadt. Beteiligt: ein Lieferwagen und eine Straßenlaterne, ein Sachschaden, keine Verletzten.
+Aufgenommen von der Polizeiinspektion Beispielstadt, Aktenzahl 4711/26.
+Skizze und Fotos liegen bei.

@@ -1,0 +1,20 @@
+#!/bin/sh
+# Starts cloudtidy. Works from any folder and through a symlink, for example ~/.local/bin/cloudtidy.
+# --no-env-file and --config keep Bun from loading a .env or bunfig.toml that lies in the current folder:
+# such a file could run code or change settings.
+set -eu
+self=$0
+while [ -L "$self" ]; do
+  link=$(readlink "$self")
+  case $link in /*) self=$link ;; *) self=$(dirname "$self")/$link ;; esac
+done
+repo=$(CDPATH='' cd -P "$(dirname "$self")" && pwd)
+bun=
+for b in "$(command -v bun 2>/dev/null || true)" "${HOME:-}/.bun/bin/bun" /opt/homebrew/bin/bun /usr/local/bin/bun; do
+  if [ -n "$b" ] && [ -x "$b" ]; then bun=$b; break; fi
+done
+if [ -z "$bun" ]; then
+  echo 'cloudtidy needs Bun 1.4 or newer. Install it from https://bun.sh and try again.' >&2
+  exit 1
+fi
+exec "$bun" --no-env-file --config="$repo/bunfig.toml" "$repo/src/cli.ts" "$@"

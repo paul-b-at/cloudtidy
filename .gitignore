@@ -1,0 +1,12 @@
+node_modules/
+bin/
+.DS_Store
+*.log
+.env*
+!.env.example
+.demo/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+web/out/
+site/out/

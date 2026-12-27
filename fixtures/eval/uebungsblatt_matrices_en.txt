@@ -1,0 +1,4 @@
+Exercise sheet 7 - Linear Algebra
+Assignment 3: Show that the matrix A = [[1, 2], [2, 4]] is not invertible.
+Assignment 4: Compute the rank of A and give a basis of its null space.
+Hand in your solutions as a PDF before the tutorial on Friday. (Fictional example, fake data.)

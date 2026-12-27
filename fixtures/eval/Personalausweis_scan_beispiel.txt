@@ -1,0 +1,7 @@
+REPUBLIK ÖSTERREICH / REPUBLIC OF AUSTRIA
+IDENTITÄTSKARTE / IDENTITY CARD   Typ ID   Code AUT
+Name: SAMPLE   Vorname: ROBIN   Geburtsdatum: 29.02.1996
+Ausstellende Behörde / Authority: Magistrat der Stadt Musterstadt
+Gültig bis: 31.12.2034
+IDAUTSAMPLE<<ROBIN<<<<<<<<<<<<<<<<<
+(Fictional example, fake data.)

@@ -1,0 +1,21 @@
+From: bookings@nachtfalter-rail.example.com
+To: robin.sample@example.com
+Date: Sun, 1 Nov 2026 20:14
+Subject: Your night train to Trieste is booked
+
+Hello Robin,
+
+your seats are reserved. Show this message or the code to the conductor.
+
+  Booking code   X0X-417
+  Out            Fri 11 Dec 2026   dep. Marrowfield 21:47   arr. Trieste 08:22 (+1)
+  Coach / berth  12 / 34, lower, four-berth compartment
+  Return         Tue 15 Dec 2026   dep. Trieste 20:05   arr. Marrowfield 07:31 (+1)
+  Coach / berth  9 / 21, upper, four-berth compartment
+  Travellers     Robin Sample, Alex Example
+  Bicycles       none
+
+Breakfast is served from 06:30. You can change your trip free of charge until 7 days before departure.
+
+Have a good journey!
+Nachtfalter Rail

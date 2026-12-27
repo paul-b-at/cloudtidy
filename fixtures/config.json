@@ -1,0 +1,22 @@
+{
+  "presets": [
+    "austria"
+  ],
+  "routes": {
+    "uni": {
+      "patterns": [
+        "Nethermoor|M\\d{8}|Universität\\s+Musterstadt",
+        "Mathematics\\s+for\\s+Economics|Lin(?:ear)?\\s+Algebra|Algorithms\\s+and\\s+Complexity|Programming\\s+in\\s+Java|Databases\\s+(?:and|&)\\s+Information\\s+Systems|Statistics\\s+for\\s+Law|Introduction\\s+to\\s+(?:IT|Information\\s+Technology)|Operating\\s+Systems|Algo|Algorithmen|Algorithms"
+      ]
+    },
+    "admin": {
+      "patterns": [
+        "Kurzparkzone(?:n)?|Parkraumbewirtschaftung",
+        "Park(?:karte|karten|antrag|anträge|bewilligung|berechtigung|ausweis|ausweise|genehmigung|erlaubnis|verfahren|zulassung)|Parken\\s+für\\s+(?:Bewohner|Anrainer)|Bewohnerparkkarte|Anrainerparkkarte"
+      ],
+      "evidence": [
+        "Kurzparkzone(?:n)?|Parkraumbewirtschaftung|Park(?:karte|karten|antrag|anträge|bewilligung|berechtigung|ausweis|ausweise|genehmigung|erlaubnis|verfahren|zulassung)|Parken\\s+für\\s+(?:Bewohner|Anrainer)|Bewohnerparkkarte|Anrainerparkkarte"
+      ]
+    }
+  }
+}

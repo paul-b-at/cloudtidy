@@ -1,0 +1,6 @@
+Lebenslauf
+Robin Sample, geboren 29.02.1996 in Musterstadt
+Ausbildung: Bachelorstudium Medientechnik, u. a. Linear Algebra und Operating Systems
+Projekte: github.com/example/demo-app (Open Source, Repository mit Architecture-Notizen)
+Sprachen: Deutsch, Englisch
+(Fictional example, fake data.)

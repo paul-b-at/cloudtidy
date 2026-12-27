@@ -1,0 +1,33 @@
+name: Something is wrong
+description: A file in the wrong folder, an error, a crash
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Please do not attach real documents, and remove names from what you paste.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: how
+    attributes:
+      label: How can we see it ourselves?
+      description: The command, and an invented document that shows it. Best with `--demo`.
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: What does cloudtidy say?
+      description: Output of the command. For a wrong folder also `./cloudtidy explain <file>`.
+      render: text
+  - type: textarea
+    id: doctor
+    attributes:
+      label: Output of `./cloudtidy --version` and `./cloudtidy doctor`
+      render: text
+    validations:
+      required: true

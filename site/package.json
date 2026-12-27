@@ -1,0 +1,24 @@
+{
+  "name": "cloudtidy-site",
+  "version": "0.0.0",
+  "description": "The product page of cloudtidy: Next.js, exported to static files. Nothing of it is needed to use cloudtidy.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@fontsource-variable/inter": "6.0.0",
+    "cn": "0.5.2",
+    "lenis": "1.3.32",
+    "lucide-react": "1.96.0",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tailwindcss": "4.3.5"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0"
+  }
+}

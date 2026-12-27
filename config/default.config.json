@@ -1,0 +1,165 @@
+{
+  "version": 1,
+  "root": "~/Library/Mobile Documents/com~apple~CloudDocs",
+  "inbox": "_Inbox",
+  "review": "Needs_Review",
+  "allowNonICloudRoot": false,
+  "timeoutMs": 60000,
+  "stateDir": "~/Library/Application Support/cloudtidy",
+  "logDir": "~/Library/Logs/cloudtidy",
+  "blocklist": [],
+  "debounceMs": 3000,
+  "stabilityRetries": 2,
+  "emptyGraceMinutes": 10,
+  "classifierRetries": 1,
+  "lockWaitMs": 30000,
+  "maxRunSeconds": 300,
+  "naming": {
+    "datePrefix": false
+  },
+  "learnFromFolders": true,
+  "daemon": {
+    "apply": false,
+    "notify": true,
+    "intervalSec": 120
+  },
+  "model": {
+    "maxDeferHours": 24
+  },
+  "knownSenders": [],
+  "routes": [
+    {
+      "id": "uni",
+      "folder": "01_Studies",
+      "description": "University coursework: lecture slides and scripts, exercise sheets, solutions, handwritten calculations and proofs, assignments, exams (any subject, for example mathematics, algorithms, law, biology); not contracts or letters",
+      "rename": false,
+      "patterns": [
+        "Übungsblatt|Übungsblätter|Übungszettel|Exercise\\s+sheets?|Exercise\\s+Sheet\\s*\\d+|Problem\\s+set\\s*\\d+|Assignment\\s+\\d+|Lecture\\s+notes|Vorlesungsskript(?:e|um)?|Moodle"
+      ]
+    },
+    {
+      "id": "invoices",
+      "folder": "02_Admin & Finance/Invoices",
+      "description": "Invoices and payment requests (Rechnung, Invoice, Zahlungsaufforderung, Zahlungsziel); not tickets, receipts, advertising or letters that merely mention an amount or an IBAN",
+      "rename": true,
+      "docType": "Invoice",
+      "patterns": ["Rechnung(?:s\\p{L}*|en)?|Invoices?|Zahlungsziel|Zahlungsaufforderung"]
+    },
+    {
+      "id": "contracts",
+      "folder": "02_Admin & Finance/Contracts",
+      "description": "Contracts and insurance policies",
+      "rename": true,
+      "docType": "Contract",
+      "patterns": [
+        "Vertrag(?!s(?:nummer|nr|konto))(?:s\\p{L}*|e|en)?|(?:Miet|Kauf|Arbeits|Dienst|Werk)vertrag(?:s\\p{L}*)?|Polizzen?|Versicherungsschein|\\p{L}*(?<!sozial)(?<!(?<!\\p{L})(?:kranken|pensions|renten|unfall|pflege|arbeitslosen))versicherung(?!s?(?:nummer|daten))(?:s\\p{L}*)?",
+        "(?:Lease|Rental|Tenancy|Employment|Loan|Purchase)\\s+(?:agreement|contract)s?|Insurance\\s+polic(?:y|ies)"
+      ]
+    },
+    {
+      "id": "bank",
+      "folder": "02_Admin & Finance/Bank",
+      "description": "Bank statements and account documents (Kontoauszug, Bank statement); not invoices, receipts or tax letters",
+      "rename": false,
+      "datePrefix": true,
+      "patterns": ["Kontoauszug|Kontoauszüge|(?:Bank|Account)\\s?statements?"]
+    },
+    {
+      "id": "tax",
+      "folder": "02_Admin & Finance/Taxes",
+      "description": "Tax documents: letters from the tax office (Finanzamt), tax returns and assessments (Steuerbescheid, Einkommensteuer), yearly wage statements",
+      "rename": false,
+      "datePrefix": true,
+      "patterns": [
+        "Finanzamt|Steuerbescheid|Steuererklärung(?:en)?|Einkommensteuer\\p{L}*|Lohnsteuerbescheinigung(?:en)?",
+        "Tax\\s+returns?|Tax\\s+assessments?|Internal\\s+Revenue\\s+Service|HM\\s+Revenue|Form\\s+(?:W-?2|W-?9|1040|1099)"
+      ]
+    },
+    {
+      "id": "receipts",
+      "folder": "02_Admin & Finance/Receipts",
+      "description": "Shop receipts and payment confirmations (Kassabon, Quittung, Beleg, Receipt); not invoices that ask for payment",
+      "rename": false,
+      "datePrefix": true,
+      "patterns": [
+        "Kassenbon|Kassabon|Quittung(?:en)?|Belege?(?![-\\s]{0,2}Nr)|(?<!(?:up)?on\\s)(?<!acknowledg\\p{L}{0,4}\\s)Receipts?(?!\\s+of\\s)"
+      ]
+    },
+    {
+      "id": "admin",
+      "folder": "02_Admin & Finance",
+      "description": "Letters and decisions from public authorities, courts, police, city offices and social insurance, accident reports; not bank, tax, receipts, invoices, contracts or notes with instructions",
+      "rename": false,
+      "datePrefix": true,
+      "patterns": [
+        "Bürgeramt|Einwohnermeldeamt|Meldebescheinigung|Standesamt|Ordnungsamt|Ausländerbehörde|Stadtverwaltung|Gemeindeamt",
+        "Unfallbericht|Unfallmeldung|Police\\s+report|Accident\\s+report"
+      ],
+      "evidence": [
+        "Sozialversicherung\\p{L}*|social\\s+security",
+        "Krankenkasse|Rentenversicherung|Pensionsversicherung|Gesundheitskasse",
+        "Versicherungsnummer|Versicherungsdaten\\p{L}*",
+        "Landesregierung|Stadtverwaltung|Gemeindeverwaltung",
+        "(?:Bürger|Einwohnermelde|Melde|Gemeinde|Stadt|Standes|Ordnungs|Jugend|Sozial|Arbeits)amt|Ausländerbehörde|Jobcenter",
+        "\\p{L}*gericht(?:s\\p{L}*|e[ns]?|lich\\p{L}*)?|Beschluss",
+        "Polizei\\p{L}*|Landespolizeidirektion|police",
+        "Unfallbericht|Unfallmeldung|accident\\s+report",
+        "court|city\\s+(?:council|hall|office)|county|municipal\\p{L}*|immigration|ministry\\s+of",
+        "BAföG|Studienbeihilfen?\\p{L}*"
+      ]
+    },
+    {
+      "id": "dev",
+      "folder": "03_Projects",
+      "description": "Software projects and technical specifications (source code, README, API, architecture); not CVs, data exports or coursework",
+      "rename": false,
+      "patterns": ["repositor(?:y|ies)|(?:software|system)\\s+architecture|(?:database|sql|json|api)\\s+schema"],
+      "evidence": [
+        "github|gitlab|git|repositor(?:y|ies)|readme|source\\s+code|quellcode",
+        "software\\p{L}*|api|sdk|frontend|backend|typescript|javascript|docker|kubernetes",
+        "pull\\s+requests?|unit\\s+tests?|deployment|changelog"
+      ]
+    },
+    {
+      "id": "personal",
+      "folder": "04_Personal",
+      "description": "Personal documents: passports and ID cards, medical letters and findings, CVs (Lebenslauf), travel bookings and plans, packing lists, sports data (workout, training and fitness logs)",
+      "rename": false,
+      "datePrefix": true,
+      "patterns": [
+        "Reisepass|Personalausweis|Führerschein|Geburtsurkunde|Birth\\s+certificate",
+        "Arztbrief|Befundbericht|Entlassungsbrief|Krankenschein|Impfpass|Impfausweis|Medical\\s+report|Discharge\\s+summary|Vaccination\\s+(?:record|certificate)",
+        "Lebenslauf|Curriculum\\s+Vitae",
+        "(?<=^[^\\n]{0,150})(?<!(?:vision|sheet|blatt|exercise|assignment|homework|lecture|slides|folien|skript|script|übung|exam|klausur|chapter|kapitel|notes)[^\\n]*)CV(?![^\\n]*(?:vision|sheet|blatt|exercise|assignment|homework|lecture|slides|folien|skript|script|übung|exam|klausur|chapter|kapitel|notes))(?=[^\\n]{0,150}\\.(?:pdf|docx?|odt|rtf|txt|png|jpe?g|heic)$)"
+      ]
+    },
+    {
+      "id": "tickets",
+      "folder": "04_Personal/Tickets",
+      "description": "Tickets for travel and events: flight, train, bus, concert, cinema, sports, museum (Fahrkarte, Eintrittskarte)",
+      "rename": false,
+      "datePrefix": true,
+      "patterns": [
+        "Flugticket|Boarding\\s?Pass|Bordkarte|Flugbuchung",
+        "Fahrkarte|Fahrschein|(?:Zug|Bahn|Bus|Fähr)ticket",
+        "Eintrittskarte|(?:Konzert|Theater|Kino|Opern|Festival)(?:karte|ticket)",
+        "E-?Ticket|(?:flight|train|rail|coach|bus|ferry|concert|festival|theat(?:re|er)|cinema|museum|admission)\\s+ticket"
+      ],
+      "evidence": [
+        "(?:seat|row|berth|coach|gate|platform|Sitz|Sitzplatz|Platz|Reihe|Wagen|Gleis)(?:\\s?(?:no\\.?|nr\\.?|:))?\\s?\\d{1,3}\\p{L}?",
+        "booking\\s+(?:code|reference)|PNR|Buchungs(?:code|nummer)|Reservierungs(?:code|nummer)|boarding|conductor|Zugbindung",
+        "admits?\\s+(?:one|two|\\d)|general\\s+admission|turnstile|Drehkreuz|freie\\s+Platzwahl|(?:day|season|ski|festival)\\s?pass",
+        "(?:Tages|Wochen|Monats|Jahres|Saison|Dauer)karte|(?:Klima|Semester|Deutschland)ticket|Ski-?pass",
+        "QR[\\s-]?codes?"
+      ]
+    },
+    {
+      "id": "images",
+      "folder": "05_Pictures",
+      "description": "Photos, screenshots and other pictures that are not documents",
+      "rename": false,
+      "pictures": true,
+      "patterns": []
+    }
+  ]
+}

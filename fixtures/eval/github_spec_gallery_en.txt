@@ -1,0 +1,4 @@
+Design spec: photo gallery
+Repository: github.com/example/gallery
+Architecture: an importer feeds an indexer; thumbnails are drawn before a page is shown.
+Open question: how to store the album schema.

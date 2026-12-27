@@ -1,0 +1,5 @@
+# The launcher passes this file explicitly, so that Bun never picks up a bunfig.toml from the current folder.
+telemetry = false
+
+[install]
+exact = true

@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Problems and what to do
+    url: https://github.com/paul-b-at/cloudtidy/blob/main/docs/troubleshooting.md
+    about: What the reasons mean, and why files stay in the inbox

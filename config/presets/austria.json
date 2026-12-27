@@ -1,0 +1,92 @@
+{
+  "knownSenders": [
+    {
+      "name": "Drei",
+      "aliases": ["Hutchison Drei Austria", "Hutchison Drei"],
+      "commonWord": true
+    },
+    {
+      "name": "A1",
+      "aliases": ["A1 Telekom Austria", "A1 Telekom"]
+    },
+    {
+      "name": "Magenta",
+      "aliases": ["Magenta Telekom", "T-Mobile Austria"],
+      "commonWord": true
+    },
+    {
+      "name": "Wien Energie",
+      "aliases": []
+    },
+    {
+      "name": "ÖBB",
+      "aliases": ["Österreichische Bundesbahnen", "ÖBB-Personenverkehr"]
+    },
+    {
+      "name": "Wiener Linien",
+      "aliases": []
+    },
+    {
+      "name": "Wiener Netze",
+      "aliases": []
+    },
+    {
+      "name": "Wiener Wohnen",
+      "aliases": []
+    },
+    {
+      "name": "EVN",
+      "aliases": []
+    },
+    {
+      "name": "Verbund",
+      "aliases": [],
+      "commonWord": true
+    },
+    {
+      "name": "Wiener Städtische",
+      "aliases": []
+    },
+    {
+      "name": "UNIQA",
+      "aliases": []
+    },
+    {
+      "name": "Generali",
+      "aliases": []
+    },
+    {
+      "name": "Allianz",
+      "aliases": ["Allianz Versicherung", "Allianz Versicherungs AG", "Allianz Versicherungs-AG", "Allianz Elementar"],
+      "commonWord": true
+    }
+  ],
+  "routes": {
+    "uni": {
+      "patterns": ["(?:VO|UE|VU|SE|PR)\\s+\\d{3}\\.\\d{3}"]
+    },
+    "contracts": {
+      "patterns": [
+        "(?:Kranken|Pensions|Unfall)versicherung(?!s?(?:nummer|daten|anstalt))(?:s\\p{L}*)?(?<!(?:\\bSVS\\b|ÖGK|Gesundheitskasse|Sozialversicherungsanstalt)[\\s\\S]*)(?![\\s\\S]*(?:\\bSVS\\b|ÖGK|Gesundheitskasse|Sozialversicherungsanstalt))"
+      ]
+    },
+    "tax": {
+      "patterns": ["Arbeitnehmerveranlagung|Lohnzettel|L16"]
+    },
+    "admin": {
+      "description": "Letters and decisions from Austrian authorities, courts (Gericht, Beschluss), police, social insurance (SVS, ÖGK, Magistrat), accident reports; not bank, tax, receipts, invoices, contracts or notes with instructions",
+      "patterns": [
+        "(?:Bezirks|Landes|Oberlandes|Verwaltungs|Bundesverwaltungs)gericht(?:s|es)?(?<!(?:Firmenbuch|FN\\s?\\d|Gerichtsstand).{0,60})(?!.{0,40}FN\\s?\\d)|Bezirkshauptmannschaft|Magistrat(?:s\\p{L}*)?",
+        "Sozialversicherungsanstalt|Gesundheitskasse|SVS|ÖGK"
+      ],
+      "evidence": [
+        "SVS|ÖGK|AUVA|(?:Pensions|Unfall)versicherungsanstalt|Beitragsvorschreibung",
+        "Magistrat(?:s\\p{L}*)?|Bezirkshauptmannschaft",
+        "Studienförderungsgesetz|StudFG"
+      ]
+    },
+    "personal": {
+      "patterns": ["Meldezettel|Staatsbürgerschaftsnachweis|e-card"]
+    }
+  }
+}

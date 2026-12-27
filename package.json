@@ -1,0 +1,38 @@
+{
+  "name": "cloudtidy",
+  "version": "1.0.0",
+  "description": "Sorts the documents in an iCloud Drive inbox into folders, on your Mac, with Apple Intelligence.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "cloudtidy": "./cloudtidy"
+  },
+  "engines": {
+    "bun": ">=1.4.0"
+  },
+  "os": [
+    "darwin",
+    "linux"
+  ],
+  "scripts": {
+    "test": "bun test",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p web && tsc --noEmit -p site",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "build:helpers": "bash scripts/build-helpers.sh",
+    "eval:fixtures": "bun src/fixture-eval.ts",
+    "build:page": "bun scripts/build-page.ts",
+    "dev:site": "cd site && NEXT_TELEMETRY_DISABLED=1 bun --bun next dev -p 3200",
+    "build:site": "cd site && NEXT_TELEMETRY_DISABLED=1 bun --bun next build"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.12",
+    "@types/bun": "1.4.4",
+    "typescript": "5.9.3"
+  },
+  "workspaces": [
+    "web",
+    "site"
+  ]
+}
