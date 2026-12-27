@@ -2,6 +2,8 @@
 
 Sorts the documents in your iCloud Drive inbox into folders. Invoices, contracts, bank statements, lecture notes and photos go where they belong, and invoices and contracts get a proper name such as `2026-03-14_Example-Power-Invoice.pdf`.
 
+**[See what it does: cloudtidy.paulbreburda.at](https://cloudtidy.paulbreburda.at)**
+
 - **Everything stays on your Mac.** Keywords decide first, then Apple's on-device model. No cloud, no account, no network access.
 - **Nothing is deleted or overwritten.** You see the plan first, and `undo` puts files back.
 - **When in doubt, it asks you.** Unclear files go to `_Inbox/Needs_Review` with a reason.
