@@ -5,6 +5,7 @@ import type { NextConfig } from 'next';
 export default {
   output: 'export',
   basePath: process.env.SITE_PATH ?? '',
+  trailingSlash: true, // imprint/index.html, which every web server finds
   images: { unoptimized: true }, // the pictures are ready as they are
   typescript: { ignoreBuildErrors: true }, // `bun run typecheck` looks at them
   agentRules: false, // no AGENTS.md of its own: CLAUDE.md in the root is enough

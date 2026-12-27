@@ -1,5 +1,6 @@
 import { cn } from 'cn';
 import { ArrowUpRight } from 'lucide-react';
+import Link from 'next/link';
 import { links } from '@/lib/links';
 import { AppIcon, Button } from './parts';
 
@@ -88,7 +89,10 @@ export function Footer() {
       </div>
       <p className="type-small w-full max-w-[1120px] px-1 text-ink-2">
         © 2026 The cloudtidy authors, MIT licence. Mac, macOS, iPhone, iCloud Drive and Apple Intelligence are
-        trademarks of Apple Inc. cloudtidy is not connected with Apple.
+        trademarks of Apple Inc. cloudtidy is not connected with Apple.{' '}
+        <Link href="/imprint/" prefetch={false} className="text-ink underline underline-offset-2 hover:text-ink-2">
+          Imprint
+        </Link>
       </p>
     </footer>
   );
