@@ -47,7 +47,7 @@ After a change run `bun run build:page` and commit `web/dist` with it. CI builds
 
 ## The product page
 
-`site/` is a Next.js app of its own. `bun run build:site` writes plain files to `site/out/`, which any web server can deliver. Two variables matter for that: `SITE_URL` is the address of the page, for the picture that other sites show with a link, and `SITE_PATH` a path below it, such as `/cloudtidy`.
+`site/` is a Next.js app of its own, online at [cloudtidy.paulbreburda.at](https://cloudtidy.paulbreburda.at). `bun run build:site` writes plain files to `site/out/`, which any web server can deliver. Two variables matter for that: `SITE_URL` is the address of the page, for the picture that other sites show with a link, and `SITE_PATH` a path below it, such as `/cloudtidy`.
 
 Every sentence there is a promise: when behaviour changes, check it as well. The pictures in `site/images/` show the page of `open` with the practice documents and nothing else, each once in light and once in dark: like the page of `open`, this one follows the setting of the device.
 
